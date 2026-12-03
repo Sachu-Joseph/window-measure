@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123c35">
+  <meta name="description" content="An offline-first tool for recording window measurements by project.">
+  <link rel="manifest" href="./manifest.json?v=20261006">
+  <link rel="icon" href="./assets/icon.svg?v=20261006" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/style.css?v=20261006">
+  <title>Window Measure</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Window Measure home">
+      <span class="brand-mark" aria-hidden="true">W</span>
+      <span>Window Measure</span>
+    </a>
+    <span class="offline-badge"><span class="status-dot"></span> Works offline</span>
+  </header>
+  <main id="app" class="app-shell" aria-live="polite">
+    <div class="loading">Loading your projects…</div>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./js/app.js?v=20261006"></script>
+</body>
+</html>

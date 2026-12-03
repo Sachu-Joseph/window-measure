@@ -1,0 +1,68 @@
+plugins {
+    id 'com.android.application'
+}
+
+def releaseSigningValues = [
+    keystore: providers.environmentVariable("WINDOW_MEASURE_KEYSTORE").orNull,
+    storePassword: providers.environmentVariable("WINDOW_MEASURE_STORE_PASSWORD").orNull,
+    keyAlias: providers.environmentVariable("WINDOW_MEASURE_KEY_ALIAS").orNull,
+    keyPassword: providers.environmentVariable("WINDOW_MEASURE_KEY_PASSWORD").orNull
+]
+def configuredSigningValueCount = releaseSigningValues.values().count {
+    it != null && !it.trim().isEmpty()
+}
+if (configuredSigningValueCount != 0 && configuredSigningValueCount != releaseSigningValues.size()) {
+    throw new GradleException("Set all four WINDOW_MEASURE signing environment variables to sign a release APK.")
+}
+def hasReleaseSigning = configuredSigningValueCount == releaseSigningValues.size()
+
+android {
+    namespace 'com.windowmeasure.app'
+    compileSdk 34
+
+    signingConfigs {
+        release {
+            if (hasReleaseSigning) {
+                storeFile rootProject.file(releaseSigningValues.keystore)
+                storePassword releaseSigningValues.storePassword
+                keyAlias releaseSigningValues.keyAlias
+                keyPassword releaseSigningValues.keyPassword
+            }
+        }
+    }
+
+    defaultConfig {
+        applicationId "com.windowmeasure.app"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            if (hasReleaseSigning) {
+                signingConfig signingConfigs.release
+            }
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        viewBinding true
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.webkit:webkit:1.12.0'
+}
